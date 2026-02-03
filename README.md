@@ -18,17 +18,17 @@ Un editor de texto simple hecho con Python y Tkinter.
 
 1. Clona este repositorio:
 ```bash
-git clone https://github.com/tu-usuario/editor-notas.git
+git clone https://github.com/Kenkyoo/python-notepad.git
 ```
 
 2. Navega a la carpeta:
 ```bash
-cd editor-notas
+cd python-notepad
 ```
 
 3. Ejecuta el programa:
 ```bash
-python notepad.py
+python app.py
 ```
 
 ## Uso

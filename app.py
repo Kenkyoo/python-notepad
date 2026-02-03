@@ -5,7 +5,7 @@ class Notepad(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Editor de Notas")
-        self.geometry("600x400")
+        self.geometry("550x600")
         self.archivo_actual = None
 
         # Área de texto con scrollbar
@@ -15,7 +15,10 @@ class Notepad(tk.Tk):
         scrollbar = tk.Scrollbar(frame)
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
 
-        self.text_area = tk.Text(frame, undo=True, yscrollcommand=scrollbar.set)
+        self.text_area = tk.Text(frame, undo=True, yscrollcommand=scrollbar.set,
+                                 bg="#1e1e2e", fg="#cdd6f4",
+                                 insertbackground="#cdd6f4",
+                                 font=("Consolas", 11))
         self.text_area.pack(expand=True, fill=tk.BOTH)
         scrollbar.config(command=self.text_area.yview)
 
@@ -23,21 +26,33 @@ class Notepad(tk.Tk):
         self.menu()
 
     def menu(self):
-        menubar = tk.Menu(self)
-        filemenu = tk.Menu(menubar, tearoff=0)
+        menubar = tk.Menu(self, bg="#1e1e2e", fg="#cdd6f4", activebackground="#cba6f7", activeforeground="#ffffff", font=("Consolas", 11))
+
+        filemenu = tk.Menu(menubar, tearoff=0, bg="#1e1e2e", fg="#cdd6f4", activebackground="#cba6f7", activeforeground="#ffffff", font=("Consolas", 11))
         filemenu.add_command(label="Nuevo", command=self.nuevo_archivo)
         filemenu.add_command(label="Abrir", command=self.abrir_archivo)
         filemenu.add_command(label="Guardar", command=self.guardar_archivo)
         filemenu.add_separator()
         filemenu.add_command(label="Salir", command=self.quit)
 
-        editmenu = tk.Menu(menubar, tearoff=0)
+        editmenu = tk.Menu(menubar, tearoff=0, bg="#1e1e2e", fg="#cdd6f4", activebackground="#cba6f7", activeforeground="#ffffff", font=("Consolas", 11))
         editmenu.add_command(label="Deshacer", command=self.text_area.edit_undo)
         editmenu.add_command(label="Rehacer", command=self.text_area.edit_redo)
 
+        temasmenu = tk.Menu(menubar, tearoff=0, bg="#1e1e2e", fg="#cdd6f4", activebackground="#cba6f7", activeforeground="#ffffff", font=("Consolas", 11))
+        temasmenu.add_command(label="Oscuro", command=self.tema_oscuro)
+        temasmenu.add_command(label="Claro", command=self.tema_claro)
+
         menubar.add_cascade(label="Archivo", menu=filemenu)
         menubar.add_cascade(label="Editar", menu=editmenu)
+        menubar.add_cascade(label="Temas", menu=temasmenu)
         self.config(menu=menubar)
+
+    def tema_oscuro(self):
+        self.text_area.config(bg="#1e1e2e", fg="#cdd6f4", insertbackground="#cdd6f4")
+
+    def tema_claro(self):
+        self.text_area.config(bg="#ffffff", fg="#000000", insertbackground="#000000")
 
     def nuevo_archivo(self):
         self.text_area.delete(1.0, tk.END)
